@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Carta de Casa Tueste: desayunos, bollería artesanal y café de especialidad con tueste propio." />
+
+    <title>Carta | Casa Tueste</title>
+
+    <link rel="stylesheet" href="./css/estilos.css" />
+
+    <link rel="icon" type="image/svg+xml" href="./img/favicon.svg" />
+
+    <script src="./js/main.js" defer></script>
+  </head>
+  <body>
+    <!--Sección Nav-->
+    <nav class="nav" aria-label="Principal">
+      <div class="nav-container container">
+        <a href="./index.html" class="nav-logo" aria-label="Casa Tueste, ir al inicio">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 480 160"
+            role="img"
+            aria-labelledby="t">
+            <title id="t">Casa Tueste · Cafetería</title>
+
+            <circle cx="80" cy="80" r="68" fill="#2b1a10" />
+            <circle cx="80" cy="80" r="60" fill="none" stroke="#f7f0e6" stroke-width="2" />
+
+            <path
+              d="M46 66 L80 38 L114 66"
+              fill="none"
+              stroke="#f7f0e6"
+              stroke-width="5"
+              stroke-linecap="round"
+              stroke-linejoin="round" />
+
+            <g transform="rotate(-35 80 96)">
+              <ellipse cx="80" cy="96" rx="15" ry="24" fill="#f7f0e6" />
+              <path
+                d="M80 74 C71 88 89 104 80 118"
+                fill="none"
+                stroke="#2b1a10"
+                stroke-width="4"
+                stroke-linecap="round" />
+            </g>
+
+            <text
+              x="170"
+              y="82"
+              font-family="'Gilda Display', Georgia, serif"
+              font-size="50"
+              fill="#2b1a10">
+              Casa Tueste
+            </text>
+            <line x1="172" y1="98" x2="212" y2="98" stroke="#8a6a55" stroke-width="2" />
+            <text
+              x="172"
+              y="128"
+              font-family="'Work Sans', system-ui, sans-serif"
+              font-size="22"
+              font-weight="500"
+              letter-spacing="6"
+              fill="#7a4527">
+              CAFETERÍA
+            </text>
+          </svg>
+        </a>
+
+        <div class="nav-show" popover id="menu-final">
+          <ul class="nav-list">
+            <li class="nav-item">
+              <a href="index.html#sabores" class="nav-link">Tueste</a>
+            </li>
+            <li class="nav-item">
+              <a href="index.html#comer" class="nav-link">Para comer</a>
+            </li>
+            <li class="nav-item">
+              <a href="index.html#beber" class="nav-link">Para beber</a>
+            </li>
+            <li class="nav-item">
+              <a href="index.html#espacio" class="nav-link">Nuestro espacio</a>
+            </li>
+            <li class="nav-item">
+              <a href="index.html#visitanos" class="nav-link">Visítanos</a>
+            </li>
+          </ul>
+        </div>
+
+        <button class="nav-button" popovertarget="menu-final" type="button" aria-label="Abrir menú">
+          <svg
+            class="open"
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            fill="white"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            focusable="false">
+            <!--Boxicons v3.0.8 https://boxicons.com | License  https://docs.boxicons.com/free-->
+            <path d="M3 5h18v2H3zm0 6h18v2H3zm0 6h18v2H3z"></path>
+          </svg>
+
+          <svg
+            class="close"
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            fill="white"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            focusable="false">
+            <!--Boxicons v3.0.8 https://boxicons.com | License  https://docs.boxicons.com/free-->
+            <path
+              d="m7.76 14.83-2.83 2.83 1.41 1.41 2.83-2.83 2.12-2.12.71-.71.71.71 1.41 1.42 3.54 3.53 1.41-1.41-3.53-3.54-1.42-1.41-.71-.71 5.66-5.66-1.41-1.41L12 10.59 6.34 4.93 4.93 6.34 10.59 12l-.71.71z"></path>
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <main class="main">
+      <section class="carta-intro">
+        <div class="carta-content container">
+          <h1 class="carta-title">Nuestra carta</h1>
+          <p class="carta-paragraph">
+            Desayunos, bollería y café de especialidad. Todo se prepara en casa y con el tueste de
+            la semana.
+          </p>
+        </div>
+      </section>
+
+      <!-- Platos y precios de ejemplo: sustitúyelos por los que apliquen en tu cafetería -->
+      <section
+        class="carta-desayunos"
+        id="desayunos"
+        aria-labelledby="titulo-desayunos">
+        <div class="carta-content container">
+          <h2 class="carta-heading" id="titulo-desayunos">Desayunos</h2>
+          <p class="carta-nota">Pan de masa madre y bollería horneados en casa.</p>
+          <ul class="carta-lista">
+            <li class="carta-item">
+              <div class="carta-linea">
+                <h3 class="carta-nombre">Tostada de masa madre</h3>
+                <span class="carta-precio">2,50 €</span>
+              </div>
+              <p class="carta-desc">Con tomate rallado y aceite de oliva.</p>
+            </li>
+            <li class="carta-item">
+              <div class="carta-linea">
+                <h3 class="carta-nombre">Tostada con aguacate</h3>
+                <span class="carta-precio">3,00 €</span>
+              </div>
+              <p class="carta-desc">Aguacate, limón y semillas de sésamo.</p>
+            </li>
+            <li class="carta-item">
+              <div class="carta-linea">
+                <h3 class="carta-nombre">Croissant de mantequilla</h3>
+                <span class="carta-precio">2,40 €</span>
+              </div>
+              <p class="carta-desc">Horneado cada mañana.</p>
+            </li>
+            <li class="carta-item">
+              <div class="carta-linea">
+                <h3 class="carta-nombre">Bollo del día</h3>
+                <span class="carta-precio">1,60 €</span>
+              </div>
+              <p class="carta-desc">Pregunta por el sabor de hoy.</p>
+            </li>
+            <li class="carta-item">
+              <div class="carta-linea">
+                <h3 class="carta-nombre">Yogur con granola</h3>
+                <span class="carta-precio">4,50 €</span>
+              </div>
+              <p class="carta-desc">Granola casera y fruta de temporada.</p>
+            </li>
+            <li class="carta-item">
+              <div class="carta-linea">
+                <h3 class="carta-nombre">Sándwich de jamón y queso</h3>
+                <span class="carta-precio">3,80 €</span>
+              </div>
+              <p class="carta-desc">Sobre pan de masa madre.</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="carta-bebidas" id="bebidas" aria-labelledby="titulo-bebidas">
+        <div class="carta-content container">
+          <h2 class="carta-heading" id="titulo-bebidas">Bebidas</h2>
+          <p class="carta-nota">Pregunta por el origen del día.</p>
+          <ul class="carta-lista">
+            <li class="carta-item">
+              <div class="carta-linea">
+                <h3 class="carta-nombre">Espresso</h3>
+                <span class="carta-precio">1,50 €</span>
+              </div>
+              <p class="carta-desc">El café de la casa.</p>
+            </li>
+            <li class="carta-item">
+              <div class="carta-linea">
+                <h3 class="carta-nombre">Cortado</h3>
+                <span class="carta-precio">1,50 €</span>
+              </div>
+              <p class="carta-desc">Espresso con un toque de leche.</p>
+            </li>
+            <li class="carta-item">
+              <div class="carta-linea">
+                <h3 class="carta-nombre">Flat white</h3>
+                <span class="carta-precio">2,00 €</span>
+              </div>
+              <p class="carta-desc">Doble espresso y leche texturizada.</p>
+            </li>
+            <li class="carta-item">
+              <div class="carta-linea">
+                <h3 class="carta-nombre">Café con leche</h3>
+                <span class="carta-precio">1,50 €</span>
+              </div>
+              <p class="carta-desc">Suave y cremoso.</p>
+            </li>
+            <li class="carta-item">
+              <div class="carta-linea">
+                <h3 class="carta-nombre">Filtrado V60</h3>
+                <span class="carta-precio">2,20 €</span>
+              </div>
+              <p class="carta-desc">Con el grano de la semana.</p>
+            </li>
+            <li class="carta-item">
+              <div class="carta-linea">
+                <h3 class="carta-nombre">Cold brew</h3>
+                <span class="carta-precio">1,50 €</span>
+              </div>
+              <p class="carta-desc">Infusionado en frío durante horas.</p>
+            </li>
+            <li class="carta-item">
+              <div class="carta-linea">
+                <h3 class="carta-nombre">Chocolate caliente</h3>
+                <span class="carta-precio">1,80 €</span>
+              </div>
+              <p class="carta-desc">Espeso, a la taza.</p>
+            </li>
+            <li class="carta-item">
+              <div class="carta-linea">
+                <h3 class="carta-nombre">Té e infusiones</h3>
+                <span class="carta-precio">1,50 €</span>
+              </div>
+              <p class="carta-desc">Pregunta por la selección.</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

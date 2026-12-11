@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- CAMBIAR: Título y descripción de tu cafetería -->
+    <title>Casa Tueste | Cafetería de especialidad y tueste propio</title>
+    <meta
+      name="description"
+      content="Casa Tueste: café de especialidad, tueste propio y repostería artesanal. Tu cafetería de barrio moderno para desayunos y momentos únicos." />
+
+    <!-- CAMBIAR: Etiquetas para compartir (WhatsApp, Facebook, LinkedIn, etc.) -->
+    <!-- Sustituye las URLs por las de tu dominio o repositorio publicado -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Casa Tueste" />
+    <meta property="og:title" content="Casa Tueste | Cafetería de especialidad y tueste propio" />
+    <meta
+      property="og:description"
+      content="Café de especialidad, tueste propio y repostería artesanal. Ven a disfrutar del mejor ambiente en tu cafetería de barrio." />
+    <meta
+      property="og:image"
+      content="https://websbyjimenez.github.io/casa-tueste/img/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:url" content="https://websbyjimenez.github.io/casa-tueste/" />
+    <meta property="og:locale" content="es_ES" />
+    <!-- Tarjeta grande al compartir en X (Twitter) -->
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Favicon y hoja de estilos principal -->
+    <link rel="icon" type="image/svg+xml" href="./img/favicon.svg" />
+    <link rel="stylesheet" href="./css/estilos.css" />
+
+    <!-- Script principal con defer para esperar a que el HTML esté parseado -->
+    <script src="./js/main.js" defer></script>
+  </head>
+  <body>
+    <!--Sección Nav-->
+    <nav class="nav" aria-label="Principal">
+      <div class="nav-container container">
+        <a href="./index.html" class="nav-logo" aria-label="Casa Tueste, ir al inicio">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 480 160"
+            role="img"
+            aria-labelledby="t">
+            <title id="t">Casa Tueste · Cafetería</title>
+
+            <circle cx="80" cy="80" r="68" fill="#2b1a10" />
+            <circle cx="80" cy="80" r="60" fill="none" stroke="#f7f0e6" stroke-width="2" />
+
+            <path
+              d="M46 66 L80 38 L114 66"
+              fill="none"
+              stroke="#f7f0e6"
+              stroke-width="5"
+              stroke-linecap="round"
+              stroke-linejoin="round" />
+
+            <g transform="rotate(-35 80 96)">
+              <ellipse cx="80" cy="96" rx="15" ry="24" fill="#f7f0e6" />
+              <path
+                d="M80 74 C71 88 89 104 80 118"
+                fill="none"
+                stroke="#2b1a10"
+                stroke-width="4"
+                stroke-linecap="round" />
+            </g>
+
+            <text
+              x="170"
+              y="82"
+              font-family="'Gilda Display', Georgia, serif"
+              font-size="50"
+              fill="#2b1a10">
+              Casa Tueste
+            </text>
+            <line x1="172" y1="98" x2="212" y2="98" stroke="#8a6a55" stroke-width="2" />
+            <text
+              x="172"
+              y="128"
+              font-family="'Work Sans', system-ui, sans-serif"
+              font-size="22"
+              font-weight="500"
+              letter-spacing="6"
+              fill="#7a4527">
+              CAFETERÍA
+            </text>
+          </svg>
+        </a>
+
+        <div class="nav-show" popover id="menu-final">
+          <ul class="nav-list">
+            <li class="nav-item">
+              <a href="#sabores" class="nav-link">Tueste</a>
+            </li>
+            <li class="nav-item">
+              <a href="#comer" class="nav-link">Para comer</a>
+            </li>
+            <li class="nav-item">
+              <a href="#beber" class="nav-link">Para beber</a>
+            </li>
+            <li class="nav-item">
+              <a href="#espacio" class="nav-link">Nuestro espacio</a>
+            </li>
+            <li class="nav-item">
+              <a href="#visitanos" class="nav-link">Visítanos</a>
+            </li>
+          </ul>
+        </div>
+
+        <button class="nav-button" popovertarget="menu-final" type="button" aria-label="Abrir menú">
+          <svg
+            class="open"
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            fill="white"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            focusable="false">
+            <!--Boxicons v3.0.8 https://boxicons.com | License  https://docs.boxicons.com/free-->
+            <path d="M3 5h18v2H3zm0 6h18v2H3zm0 6h18v2H3z"></path>
+          </svg>
+
+          <svg
+            class="close"
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            fill="white"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            focusable="false">
+            <!--Boxicons v3.0.8 https://boxicons.com | License  https://docs.boxicons.com/free-->
+            <path
+              d="m7.76 14.83-2.83 2.83 1.41 1.41 2.83-2.83 2.12-2.12.71-.71.71.71 1.41 1.42 3.54 3.53 1.41-1.41-3.53-3.54-1.42-1.41-.71-.71 5.66-5.66-1.41-1.41L12 10.59 6.34 4.93 4.93 6.34 10.59 12l-.71.71z"></path>
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!--Sección header-->
+    <header class="hero">
+      <div
+        class="carrusel"
+        role="group"
+        aria-roledescription="carrusel"
+        aria-label="Fotos de Casa Tueste">
+        <img
+          src="./img/header1.webp"
+          class="carrusel-img activa"
+          alt="Taza de café recién hecho sobre fondo oscuro" />
+        <img
+          src="./img/header2.webp"
+          class="carrusel-img"
+          alt="Latte recién hecho sobre fondo claro" />
+        <img
+          src="./img/header3.webp"
+          class="carrusel-img"
+          alt="Café de especialidad en Casa Tueste" />
+        <img
+          src="./img/header4.webp"
+          class="carrusel-img"
+          alt="Repostería artesanal de Casa Tueste" />
+
+        <button class="carrusel-btn carrusel-prev" type="button" aria-label="Imagen anterior">
+          <svg
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+            focusable="false">
+            <path d="M15 5l-7 7 7 7" />
+          </svg>
+        </button>
+        <button class="carrusel-btn carrusel-next" type="button" aria-label="Imagen siguiente">
+          <svg
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+            focusable="false">
+            <path d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+
+        <div class="carrusel-puntos"></div>
+      </div>
+
+      <div class="hero-texts">
+        <h1 class="hero-title">El aroma del café recién tostado, todo el día</h1>
+        <p class="hero-paragraph">
+          Tostamos en casa para que cada taza sea una experiencia. Te esperamos para disfrutar sin
+          prisa de nuestro café de especialidad, desayunos artesanales y el aroma del pan recién
+          hecho.
+        </p>
+        <a href="#sabores" class="hero-cta">Descubrir nuestro tueste</a>
+      </div>
+    </header>
+
+    <!--Sección main-->
+    <main class="main">
+      <section class="sabores" id="sabores" aria-labelledby="titulo-sabores">
+        <div class="sabores-content container">
+          <figure class="sabores-figure">
+            <img
+              src="./img/tueste.webp"
+              class="sabores-img"
+              alt="Ilustración de una bolsa de café de la casa con granos de café a su lado" />
+          </figure>
+          <div class="sabores-text">
+            <h2 class="sabores-title" id="titulo-sabores">Nuestro tueste</h2>
+            <p class="sabores-info">Tueste propio</p>
+            <p class="sabores-paragraph">
+              Elegimos el grano y ajustamos el tueste para que cada origen muestre lo mejor de sí.
+              Estas son las notas que más encontrarás en la taza.
+            </p>
+            <ul class="sabores-notas" aria-label="Notas de sabor">
+              <li class="sabores-nota">Chocolate</li>
+              <li class="sabores-nota">Frutos secos</li>
+              <li class="sabores-nota">Cítricos</li>
+              <li class="sabores-nota">Caramelo</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="about about-comer" id="comer" aria-labelledby="titulo-comer">
+        <div class="about-content container">
+          <figure class="about-figure">
+            <img
+              src="./img/desayunos.webp"
+              class="about-img"
+              alt="Foto de desayunos recién hechos" />
+          </figure>
+          <div class="about-text">
+            <h2 class="about-title" id="titulo-comer">Para comer</h2>
+            <p class="about-info">Desayunos, comida y pastelería artesanal</p>
+            <p class="about-paragraph">
+              Panadería de masa madre, sándwiches y dulces del día. Todo se hornea en casa y sale
+              por la mañana.
+            </p>
+            <a href="carta.html#desayunos" class="about-cta">Nuestros desayunos</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="about about-beber" id="beber" aria-labelledby="titulo-beber">
+        <div class="about-content container">
+          <figure class="about-figure">
+            <img
+              src="./img/bebidas.webp"
+              class="about-img"
+              alt="Foto de bebidas del establecimiento" />
+          </figure>
+          <div class="about-text">
+            <h2 class="about-title" id="titulo-beber">Para beber</h2>
+            <p class="about-info">Espresso, filtrados y bebidas frías</p>
+            <p class="about-paragraph">
+              Del espresso de la casa a un V60 con el grano de la semana. Pregunta por el origen del
+              día.
+            </p>
+            <a href="carta.html#bebidas" class="about-cta">Nuestras bebidas</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="about about-espacio" id="espacio" aria-labelledby="titulo-espacio">
+        <div class="about-content container">
+          <figure class="about-figure">
+            <img
+              src="./img/nuestroEspacio.webp"
+              class="about-img"
+              alt="Imagen del espacio del establecimiento" />
+          </figure>
+          <div class="about-text">
+            <h2 class="about-title" id="titulo-espacio">Nuestro espacio</h2>
+            <p class="about-info">Atención en barra y en mesa</p>
+            <p class="about-paragraph">
+              Una barra abierta donde ver cómo se prepara tu café y un espacio para disfrutarlo con
+              tranquilidad.
+            </p>
+
+            <ul class="espacio-servicios" aria-label="Servicios del local">
+              <li class="espacio-servicio">Barra abierta</li>
+              <li class="espacio-servicio">Wifi gratis</li>
+              <li class="espacio-servicio">Para llevar</li>
+              <li class="espacio-servicio">Admite mascotas</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Datos de ejemplo: sustitúyelos por los de la cafetería para la que realizas la web -->
+      <section class="visita" id="visitanos" aria-labelledby="titulo-visitanos">
+        <div class="visita-content container">
+          <figure class="visita-figure">
+            <img
+              src="./img/exterior.webp"
+              class="visita-img"
+              alt="Fachada exterior de Casa Tueste" />
+          </figure>
+          <div class="visita-info">
+            <h2 class="visita-title" id="titulo-visitanos">Visítanos</h2>
+            <div class="visita-grid">
+              <div class="visita-bloque">
+                <h3 class="visita-subtitulo">Dirección</h3>
+                <address>
+                  <p>Calle del Tueste, 12</p>
+                  <p>Ciudad del Sabor</p>
+                </address>
+              </div>
+              <div class="visita-bloque">
+                <h3 class="visita-subtitulo">Horario</h3>
+                <p>Lunes a viernes: 7:00 – 20:00</p>
+                <p>Sábados y domingos: 8:00 – 20:00</p>
+              </div>
+              <div class="visita-bloque">
+                <h3 class="visita-subtitulo">Teléfono</h3>
+                <p><a href="tel:+34XXXXXXXXX">+34 XXX XXX XXX</a></p>
+              </div>
+            </div>
+            <a href="#" class="visita-cta">Cómo llegar</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!--Sección Footer-->
+    <footer class="footer">
+      <div class="footer-content container">
+        <a href="./index.html" class="footer-logo" aria-label="Casa Tueste, ir al inicio">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 480 160"
+            role="img"
+            aria-label="Casa Tueste · Cafetería">
+            <circle cx="80" cy="80" r="68" fill="#f7f0e6" />
+            <circle cx="80" cy="80" r="60" fill="none" stroke="#2b1a10" stroke-width="2" />
+            <path
+              d="M46 66 L80 38 L114 66"
+              fill="none"
+              stroke="#2b1a10"
+              stroke-width="5"
+              stroke-linecap="round"
+              stroke-linejoin="round" />
+            <g transform="rotate(-35 80 96)">
+              <ellipse cx="80" cy="96" rx="15" ry="24" fill="#2b1a10" />
+              <path
+                d="M80 74 C71 88 89 104 80 118"
+                fill="none"
+                stroke="#f7f0e6"
+                stroke-width="4"
+                stroke-linecap="round" />
+            </g>
+            <text
+              x="170"
+              y="82"
+              font-family="'Gilda Display', Georgia, serif"
+              font-size="50"
+              fill="#f7f0e6">
+              Casa Tueste
+            </text>
+            <line x1="172" y1="98" x2="212" y2="98" stroke="#cdbfae" stroke-width="2" />
+            <text
+              x="172"
+              y="128"
+              font-family="'Work Sans', system-ui, sans-serif"
+              font-size="22"
+              font-weight="500"
+              letter-spacing="6"
+              fill="#cdbfae">
+              CAFETERÍA
+            </text>
+          </svg>
+        </a>
+
+        <nav class="footer-bloque footer-enlaces" aria-label="Enlaces del pie de página">
+          <h3 class="footer-titulo">Enlaces</h3>
+          <ul class="footer-lista">
+            <li><a href="./index.html">Inicio</a></li>
+            <li><a href="#sabores">Tueste</a></li>
+            <li><a href="#comer">Para comer</a></li>
+            <li><a href="#beber">Para beber</a></li>
+            <li><a href="#espacio">Nuestro espacio</a></li>
+            <li><a href="#visitanos">Visítanos</a></li>
+          </ul>
+        </nav>
+
+        <div class="footer-bloque footer-sigue">
+          <h3 class="footer-titulo">Síguenos</h3>
+          <ul class="footer-redes">
+            <li>
+              <a
+                target="_blank"
+                rel="noopener noreferrer"
+                href="https://www.instagram.com/"
+                class="footer-red">
+                <img src="./img/instagram.svg" alt="Instagram" width="22" height="22" />
+              </a>
+            </li>
+            <li>
+              <a
+                target="_blank"
+                rel="noopener noreferrer"
+                href="https://www.tiktok.com/es/"
+                class="footer-red">
+                <img src="./img/tiktok.svg" alt="TikTok" width="22" height="22" />
+              </a>
+            </li>
+            <li>
+              <a
+                target="_blank"
+                rel="noopener noreferrer"
+                href="https://www.facebook.com/"
+                class="footer-red">
+                <img src="./img/facebook.svg" alt="Facebook" width="22" height="22" />
+              </a>
+            </li>
+            <li>
+              <a
+                target="_blank"
+                rel="noopener noreferrer"
+                href="https://www.whatsapp.com/?lang=es"
+                class="footer-red">
+                <img src="./img/whatsapp.svg" alt="WhatsApp" width="22" height="22" />
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- CAMBIAR / ELIMINAR: Aviso de demostración de la plantilla -->
+      <p class="aviso-demo">
+        Plantilla web para cafeterías. Textos, precios, reseñas y enlaces de ejemplo: sustitúyelos
+        por los de tu local.
+      </p>
+    </footer>
+  </body>
+</html>

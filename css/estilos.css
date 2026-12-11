@@ -1,0 +1,1062 @@
+/* ---------- Fuentes alojadas ---------- */
+@font-face {
+  font-family: "Gilda Display";
+  src: url("../fonts/gilda-display-v20-latin-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Work Sans";
+  src: url("../fonts/work-sans-v24-latin-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Work Sans";
+  src: url("../fonts/work-sans-v24-latin-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* ---------- Marca ---------- */
+  --color-primary: #7a4527; /* marrón café: botones, títulos */
+  --color-primary-hover: #643920; /* primario oscurecido */
+  --color-primary-active: #55301b; /* primario más oscuro */
+  --color-on-primary: #f7f0e6; /* texto sobre el marrón */
+
+  /* ---------- Fondos ---------- */
+  --color-bg: #e7ded2; /* beige de las secciones */
+  --color-surface: #ffffff; /* paneles blancos */
+  --color-surface-alt: #f7f0e6; /* crema de tarjetas y recuadros */
+  --color-dark: #2b1a10; /* espresso: footer y titulares de platos */
+
+  /* ---------- Texto ---------- */
+  --color-text: #3a2a20;
+  --color-text-muted: #4a3a2f;
+
+  /* ---------- Bordes y detalles ---------- */
+  --color-border: #cdbfae;
+  --color-border-light: #ddd3c6;
+  --color-leader: #8a6a55; /* puntos guía de la carta */
+
+  /* ---------- Tipografía ---------- */
+  --font-body: "Work Sans", system-ui, sans-serif;
+  --font-heading: "Gilda Display", Georgia, serif; /* opcional, para títulos */
+}
+
+*,
+::before,
+::after {
+  margin: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+}
+
+section[id] {
+  scroll-margin-top: 82px;
+}
+
+/* ---------- Barra de navegación ---------- */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: var(--color-surface-alt);
+  border-bottom: 2px solid var(--color-leader);
+  transition: border-color 0.3s;
+
+  /* Cambia hamburguesa por X cuando el menú está abierto */
+  &:has(.nav-show:popover-open) {
+    border-bottom-color: transparent; /* oculta la línea bajo el logo */
+
+    .open {
+      opacity: 0;
+    }
+    .close {
+      opacity: 1;
+    }
+  }
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.nav-container {
+  height: 80px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+}
+
+.nav-logo {
+  display: flex;
+  height: 100%; /* el padre (.nav-container) mide 80px */
+}
+
+.nav-logo svg {
+  height: 100%;
+  width: auto;
+  display: block;
+}
+
+/* ---------- Botón del menú Nav---------- */
+.nav-button {
+  width: 42px;
+  aspect-ratio: 1/1;
+  border: none;
+  background-color: var(--color-primary);
+  display: grid;
+  grid-template-areas: "icono";
+  place-items: center;
+
+  svg {
+    transition: opacity 0.5s;
+    grid-area: icono;
+  }
+
+  .close {
+    opacity: 0;
+  }
+  .open {
+    opacity: 1;
+  }
+}
+
+/* ---------- Menú desplegable ---------- */
+.nav-show {
+  border: none;
+  border-bottom: 2px solid var(--color-leader);
+  background-color: var(--color-surface-alt);
+
+  position: fixed;
+  top: 82px; /* 80px de la barra + 2px de su borde */
+  width: 100%;
+  left: 0;
+  right: 0;
+  padding: 0;
+  opacity: 0;
+  transform: translateY(-15px);
+
+  transition-property: display, opacity, transform;
+  transition-duration: 0.6s;
+  transition-behavior: allow-discrete;
+}
+
+.nav-show:popover-open {
+  inset: unset;
+  top: 82px;
+  display: grid;
+  left: 0;
+  right: 0;
+  opacity: 1;
+  transform: unset;
+
+  @starting-style {
+    opacity: 0;
+    transform: translateY(-15px);
+  }
+}
+
+.nav-list {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+  list-style: none;
+  display: grid;
+  gap: 1.3rem;
+}
+
+.nav-link {
+  color: var(--color-primary);
+  font-size: 1.2rem;
+  text-decoration: none;
+  display: inline-block;
+  padding: 0.4rem 0;
+}
+
+/* ---------- Sección Header ---------- */
+.hero {
+  background-color: var(--color-bg);
+}
+
+/* Carrusel (izquierda en escritorio) */
+.carrusel {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+}
+
+.carrusel-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+
+.carrusel-img.activa {
+  opacity: 1;
+}
+
+.carrusel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  aspect-ratio: 1;
+  border: none;
+  border-radius: 50%;
+  background-color: var(--color-surface-alt);
+  color: var(--color-dark);
+  cursor: pointer;
+  transition:
+    background-color 0.3s,
+    color 0.3s;
+}
+
+.carrusel-btn:hover {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.carrusel-btn:focus-visible,
+.carrusel-punto:focus-visible {
+  outline: 2px solid var(--color-on-primary);
+  outline-offset: 3px;
+}
+
+.carrusel-prev {
+  left: 1rem;
+}
+.carrusel-next {
+  right: 1rem;
+}
+
+.carrusel-puntos {
+  position: absolute;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 0.7rem;
+}
+
+.carrusel-punto {
+  width: 14px;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 2px solid var(--color-surface-alt);
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.carrusel-punto.activo {
+  background-color: var(--color-surface-alt);
+}
+
+/* Textos (derecha en escritorio) */
+.hero-texts {
+  width: 90%;
+  margin: 0 auto;
+  padding: 2rem 0;
+}
+
+.hero-title {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: 2.4rem;
+  line-height: 1.15;
+  color: var(--color-dark);
+}
+
+.hero-paragraph {
+  padding: 1.5rem 0;
+  font-size: 1.2rem;
+  line-height: 1.5;
+  color: var(--color-text);
+}
+
+.hero-cta {
+  display: inline-block;
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  text-decoration: none;
+  padding: 1rem 2rem;
+  transition: background-color 0.3s;
+}
+
+.hero-cta:hover {
+  background-color: var(--color-primary-hover);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carrusel-img {
+    transition: none;
+  }
+}
+
+/* ---------- Sabores · Nuestro tueste ---------- */
+.sabores {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.sabores-content {
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+  padding-block: 60px;
+}
+
+/* Imagen con un contorno fino desplazado (distinto al marco de Para comer) */
+.sabores-img {
+  display: block;
+  width: 100%;
+  max-height: 350px;
+  object-fit: cover;
+  outline: 1px solid rgb(247 240 230 / 0.5);
+  outline-offset: 0.75rem;
+}
+
+.sabores-text {
+  display: grid;
+  justify-items: start;
+  gap: 1.5rem;
+}
+
+.sabores-title {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: 2.5rem;
+  line-height: 1.1;
+}
+
+.sabores-info {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 500;
+  font-size: 0.8rem;
+  color: var(--color-border-light);
+}
+
+.sabores-paragraph {
+  line-height: 1.8;
+}
+
+/* Notas de sabor como etiquetas */
+.sabores-notas {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.sabores-nota {
+  padding: 0.4rem 1rem;
+  border: 1px solid rgb(247 240 230 / 0.5);
+  border-radius: 999px;
+  font-size: 0.9rem;
+}
+
+/* ---------- About (Para comer · Para beber · Nuestro espacio) ---------- */
+.about {
+  background-color: var(--color-bg);
+}
+
+.about-content {
+  display: grid;
+  gap: 1.5rem;
+  align-items: center;
+  padding-block: 60px; /* solo arriba y abajo: así se conserva el padding lateral de .container */
+}
+
+.about-text {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.about-title {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: 2.5rem;
+  line-height: 1.1;
+  color: var(--color-primary);
+}
+
+.about-info {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 500;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+.about-paragraph {
+  line-height: 1.8;
+  color: var(--color-text);
+}
+
+.about-cta {
+  display: inline-block;
+  justify-self: start;
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  padding: 1.2rem 2rem;
+  text-decoration: none;
+  transition: background-color 0.3s;
+}
+
+.about-cta:hover {
+  background-color: var(--color-primary-hover);
+}
+
+.about-img {
+  display: block;
+  width: 100%;
+  max-height: 350px;
+  object-fit: cover;
+}
+
+/* Para comer: fondo crema, imagen con marco desplazado */
+.about-comer {
+  background-color: var(--color-surface-alt);
+}
+
+.about-comer .about-img {
+  box-shadow: 0.6rem 0.6rem 0 var(--color-border);
+}
+
+/* Para beber: borde superior para separarlo de Para comer (crema contra beige) */
+.about-beber {
+  border-top: 1px solid var(--color-border);
+}
+
+/* Para beber: fondo beige, imagen en forma de arco.*/
+.about-beber .about-img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 420px;
+  margin-inline: auto;
+  border-radius: 50% 50% 0 0 / 40% 40% 0 0;
+}
+
+/* Nuestro espacio: fondo oscuro, contenido centrado */
+.about-espacio {
+  background-color: var(--color-dark);
+}
+
+.about-espacio .about-content {
+  text-align: center;
+}
+
+.about-espacio .about-text {
+  justify-items: center;
+}
+
+.about-espacio .about-title,
+.about-espacio .about-paragraph {
+  color: var(--color-on-primary);
+}
+
+.about-espacio .about-info {
+  color: var(--color-border);
+}
+
+/* Servicios del local, como etiquetas (mismo estilo que las notas de sabor) */
+.espacio-servicios {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+}
+
+.espacio-servicio {
+  padding: 0.4rem 1rem;
+  border: 1px solid rgb(247 240 230 / 0.4);
+  border-radius: 999px;
+  font-size: 0.9rem;
+  color: var(--color-on-primary);
+}
+
+/* ---------- Visítanos ---------- */
+.visita {
+  background-color: var(--color-surface-alt);
+}
+
+.visita-content {
+  display: grid;
+  gap: 2.5rem;
+  padding-block: 60px;
+}
+
+.visita-img {
+  display: block;
+  width: 100%;
+  max-height: 350px;
+  object-fit: cover;
+  /* Sombra más corta en móvil para que no se desalinee con los separadores */
+  box-shadow: 0.4rem 0.4rem 0 var(--color-border);
+  margin-bottom: 0.4rem; /* reserva el hueco que ocupa la sombra */
+}
+
+.visita-info {
+  display: grid;
+  justify-items: center;
+  gap: 2.5rem;
+  text-align: center;
+}
+
+.visita-title {
+  font-family: var(--font-heading);
+  font-weight: 400; /* Gilda Display solo existe en 400 */
+  font-size: 2.5rem;
+  line-height: 1.1;
+  color: var(--color-primary);
+}
+
+.visita-grid {
+  display: grid;
+  gap: 2.25rem;
+  width: 100%;
+}
+
+.visita-bloque {
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+  padding-top: 1.5rem;
+  border-top: 2px solid var(--color-leader);
+}
+
+.visita-subtitulo {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: 1.75rem;
+  line-height: 1.2;
+  color: var(--color-primary); /* contraste frente al texto, que va en tono oscuro */
+}
+
+.visita-bloque p {
+  font-size: 1.0625rem; /* 17px: cómodo de leer en móvil */
+  line-height: 1.7;
+  color: var(--color-text);
+}
+
+.visita-bloque address {
+  font-style: normal; /* <address> viene en cursiva por defecto */
+}
+
+.visita-bloque a {
+  display: inline-block;
+  padding: 0.5rem 0; /* zona táctil de ~44px */
+  color: var(--color-primary);
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.visita-bloque a:hover {
+  color: var(--color-primary-hover);
+  text-decoration: underline;
+}
+
+.visita-cta {
+  display: block;
+  width: 100%;
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  padding: 1.2rem 2rem;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 0.3s;
+}
+
+.visita-cta:hover {
+  background-color: var(--color-primary-hover);
+}
+
+.visita-cta:focus-visible,
+.visita-bloque a:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  background-color: var(--color-dark);
+  color: var(--color-on-primary);
+  border-top: 2px solid var(--color-leader);
+}
+
+.footer-content {
+  display: grid;
+  gap: 2.5rem;
+  padding-block: 60px;
+}
+
+.footer-logo {
+  display: block;
+  height: 80px;
+  justify-self: start;
+  margin-left: -6px;
+}
+
+.footer-logo svg {
+  height: 100%;
+  width: auto;
+  display: block;
+}
+
+.footer-bloque {
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+}
+
+.footer-titulo {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: 1.5rem;
+  color: var(--color-on-primary);
+}
+
+.footer-lista,
+.footer-redes {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-lista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.75rem;
+}
+
+.footer-lista a {
+  display: inline-block;
+  padding: 0.2rem 0;
+  color: var(--color-border);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.footer-lista a:hover {
+  color: var(--color-on-primary);
+  text-decoration: underline;
+}
+
+/* Redes: círculos con contorno crema */
+.footer-redes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.footer-red {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  aspect-ratio: 1;
+  border: 1px solid rgb(247 240 230 / 0.5);
+  border-radius: 50%;
+  transition:
+    background-color 0.3s,
+    border-color 0.3s;
+}
+
+/* Iconos en crema; al pasar el ratón, el círculo se rellena y el icono se oscurece */
+.footer-red img {
+  display: block;
+  filter: brightness(0) invert(1);
+  transition: filter 0.3s;
+}
+
+.footer-red:hover {
+  background-color: var(--color-surface-alt);
+  border-color: var(--color-surface-alt);
+}
+
+.footer-red:hover img {
+  filter: brightness(0);
+}
+
+.footer a:focus-visible {
+  outline: 2px solid var(--color-on-primary);
+  outline-offset: 3px;
+}
+
+.aviso-demo {
+  padding: 1.25rem 1rem;
+  border-top: 1px solid rgb(247 240 230 / 0.2);
+  font-size: 0.85rem;
+  text-align: center;
+  color: var(--color-border);
+}
+
+/* ---------- Toast de aviso ---------- */
+.toast {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  z-index: 20;
+  max-width: min(90%, 420px);
+  padding: 1rem 1.5rem;
+  background-color: var(--color-dark);
+  color: var(--color-on-primary);
+  border: 1px solid var(--color-leader);
+  text-align: center;
+  opacity: 0;
+  transform: translate(-50%, 1rem);
+  pointer-events: none;
+  transition:
+    opacity 0.3s,
+    transform 0.3s;
+}
+
+.toast.visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast {
+    transition: none;
+  }
+}
+
+/* ---------- Carta (carta.html) ---------- */
+.carta-content {
+  display: grid;
+  gap: 1.5rem;
+  padding-block: 60px;
+}
+
+.carta-intro {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.carta-title,
+.carta-heading {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.carta-title {
+  font-size: 2.5rem;
+}
+
+.carta-paragraph {
+  max-width: 640px;
+  line-height: 1.8;
+}
+
+.carta-desayunos {
+  background-color: var(--color-surface-alt);
+}
+
+.carta-bebidas {
+  background-color: var(--color-bg);
+  border-top: 1px solid var(--color-border);
+}
+
+.carta-heading {
+  font-size: 2rem;
+  color: var(--color-primary);
+}
+
+.carta-nota {
+  color: var(--color-text-muted);
+}
+
+.carta-lista {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 1.5rem;
+}
+
+.carta-item {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.carta-linea {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+
+/* nombre ........ precio (puntos guía) */
+.carta-nombre {
+  display: flex;
+  flex: 1;
+  align-items: baseline;
+  gap: 0.75rem;
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: 1.3rem;
+  color: var(--color-dark);
+}
+
+.carta-nombre::after {
+  content: "";
+  flex: 1;
+  min-width: 1rem;
+  border-bottom: 2px dotted var(--color-leader);
+}
+
+.carta-precio {
+  font-weight: 500;
+  color: var(--color-primary);
+  white-space: nowrap;
+}
+
+.carta-desc {
+  max-width: 46ch;
+  line-height: 1.6;
+  color: var(--color-text);
+}
+
+/* ---------- Media Query: nav de escritorio (mismo valor que en main.js) ---------- */
+@media (width >= 1100px) {
+  .nav-button {
+    display: none;
+  }
+
+  .nav-show {
+    display: block;
+    position: static;
+    width: auto;
+    margin-left: auto; /* empuja el menú a la derecha */
+    overflow: visible; /* quita el scroll interno del popover */
+    opacity: 1;
+    transform: none;
+    transition: none;
+    border: none;
+  }
+
+  .nav-list {
+    margin: 0;
+    padding: 0;
+    width: auto;
+    display: flex;
+    justify-content: flex-end; /* enlaces hacia la derecha */
+    gap: 1.5rem;
+  }
+
+  .nav-link {
+    font-size: 1rem;
+    color: var(--color-dark);
+    white-space: nowrap; /* que ningún enlace se parta en dos líneas */
+  }
+}
+
+/* ---------- Media Query: maquetación en columnas (header y main) ---------- */
+@media (width >= 764px) {
+  /*  ***footer***  */
+  .footer-content {
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "logo logo"
+      "enlaces redes";
+    align-items: start; /* títulos Enlaces y Síguenos a la misma altura */
+    gap: 2rem 3rem;
+    padding-block: 60px;
+  }
+
+  .footer-logo {
+    grid-area: logo;
+  }
+
+  .footer-sigue {
+    grid-area: redes;
+  }
+
+  .footer-enlaces {
+    grid-area: enlaces;
+  }
+
+  /*  ***header***  */
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .carrusel {
+    aspect-ratio: auto;
+    min-height: 560px;
+  }
+
+  .hero-texts {
+    display: grid;
+    justify-items: start;
+    align-content: center;
+    width: auto;
+    max-width: 620px;
+    margin: 0;
+    padding: 3rem;
+  }
+
+  .hero-title {
+    font-size: 3.2rem;
+  }
+
+  /*  ***sabores***  */
+  .sabores-content {
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    padding-block: 90px;
+  }
+
+  .sabores-title {
+    font-size: 3rem;
+  }
+
+  .sabores-img {
+    max-height: 460px;
+  }
+
+  /*  ***about***  */
+  .about-content {
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    padding-block: 90px;
+  }
+
+  .about-title {
+    font-size: 3rem;
+  }
+
+  .about-img {
+    max-height: 460px;
+  }
+
+  /* Para comer: texto a la izquierda, imagen a la derecha */
+  .about-comer .about-figure {
+    order: 2;
+  }
+
+  /* Para beber: imagen (arco) a la izquierda, centrada en su columna */
+  .about-beber .about-img {
+    max-height: 520px;
+  }
+
+  /* Nuestro espacio: una sola columna, texto arriba e imagen panorámica debajo */
+  .about-espacio .about-content {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .about-espacio .about-figure {
+    order: 2;
+  }
+
+  .about-espacio .about-text {
+    max-width: 680px;
+    margin-inline: auto;
+  }
+
+  /*  ***visítanos***  */
+  .visita-content {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 4rem;
+    padding-block: 90px;
+  }
+
+  .visita-img {
+    max-height: 520px;
+    box-shadow: 0.6rem 0.6rem 0 var(--color-border);
+    margin-bottom: 0.6rem;
+  }
+
+  .visita-info {
+    justify-items: start;
+    text-align: left;
+    gap: 2rem;
+  }
+
+  .visita-title {
+    font-size: 3rem;
+  }
+
+  .visita-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .visita-cta {
+    display: inline-block;
+    width: auto;
+  }
+
+  /*  ***carta***  */
+  .carta-content {
+    padding-block: 90px;
+  }
+
+  .carta-title {
+    font-size: 3rem;
+  }
+
+  .carta-lista {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 4rem;
+    row-gap: 2rem;
+  }
+}
+
+/* Footer en una sola fila: logo a la izquierda y, a su altura, enlaces y redes */
+@media (width >= 1200px) {
+  .footer-content {
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas: "logo enlaces redes";
+    align-items: center;
+    gap: 2rem;
+    padding-block: 50px;
+  }
+
+  .footer-enlaces {
+    justify-self: center;
+  }
+
+  /* Los títulos "Enlaces" y "Síguenos" dejan de verse, pero los lectores de pantalla los siguen leyendo */
+  .footer-titulo {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

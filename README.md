@@ -4,7 +4,7 @@ Plantilla web para cafeterías, hecha con HTML, CSS y JavaScript, sin frameworks
 
 > Texto, precios, horarios, teléfonos y enlaces de ejemplo: sustitúyelos por los de tu local. Casa Tueste es un negocio ficticio.
 
-🌐 **Demo:** https://websbyjimenez.github.io/casa-tueste/
+🌐 **Demo:** https://websbyjimenez.github.io/Web-Cafeteria/
 
 |                                 Versión Escritorio                                 |                              Versión Móvil                               |
 | :--------------------------------------------------------------------------------: | :----------------------------------------------------------------------: |
